@@ -35,3 +35,6 @@ sample-repos/**/target/
 ai-service/.venv/
 __pycache__/
 .pytest_cache/
+
+sample-repos/calculator-work/
+**/.autotestfix/
