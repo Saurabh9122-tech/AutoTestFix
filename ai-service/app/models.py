@@ -34,3 +34,24 @@ class DiagnosisResponse(BaseModel):
     suspectFile: Optional[str] = None
     suspectMethod: Optional[str] = None
     notes: List[str] = Field(default_factory=list)
+
+
+class FilePatch(BaseModel):
+    filePath: str
+    className: str
+    methodName: Optional[str] = None
+    startLine: int
+    endLine: int
+    originalCode: str
+    suggestedCode: str
+    explanation: str
+
+
+class PatchResponse(BaseModel):
+    source: str  # "rules" or "llm"
+    status: str  # PROPOSED or NO_PATCH
+    confidence: str  # HIGH / MEDIUM / LOW
+    explanation: str
+    patches: List[FilePatch] = Field(default_factory=list)
+    filesAffected: List[str] = Field(default_factory=list)
+    notes: List[str] = Field(default_factory=list)
