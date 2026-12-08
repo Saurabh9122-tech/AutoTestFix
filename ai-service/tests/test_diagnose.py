@@ -63,3 +63,33 @@ def test_missing_suspects_does_not_crash():
 def test_invalid_request_is_rejected():
     r = client.post("/diagnose", json={"testMethod": "x"})
     assert r.status_code == 422
+
+
+BOUNDARY_ISPASSING = {
+    "testClass": "comparebug.GraderTest",
+    "testMethod": "boundaryScoreShouldPass",
+    "exceptionType": "org.opentest4j.AssertionFailedError",
+    "exceptionMessage": "expected: <true> but was: <false>",
+    "stackTrace": ["org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"],
+    "suspects": [{
+        "filePath": "src/main/java/com/autotestfix/samples/comparebug/Grader.java",
+        "className": "com.autotestfix.samples.comparebug.Grader",
+        "methodName": "isPassing",
+        "startLine": 5,
+        "endLine": 7,
+        "score": 0.9,
+        "confidence": "MEDIUM",
+        "reasons": ["Called by the failing test: Grader.isPassing() (test line 17)"],
+        "sourceSnippet": "    public boolean isPassing(int score) {\n        return score > 60;\n    }\n",
+    }],
+}
+
+
+def test_wrong_comparison_is_diagnosed():
+    r = client.post("/diagnose", json=BOUNDARY_ISPASSING)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["source"] == "rules"
+    assert body["category"] == "WRONG_COMPARISON"
+    assert body["suspectMethod"] == "isPassing"
+    assert "'>='" in body["suggestedFix"]

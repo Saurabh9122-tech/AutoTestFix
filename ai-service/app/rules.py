@@ -11,10 +11,16 @@ from .models import DiagnosisRequest, DiagnosisResponse, SuspectCode
 _EXPECTED_ACTUAL = re.compile(r"expected:\s*<(.+?)>\s*but was:\s*<(.+?)>", re.DOTALL)
 _RETURN_STMT = re.compile(r"return\s+([^;]+);")
 _BINARY = re.compile(r"^\s*(\w+)\s*([+\-*/%])\s*(\w+)\s*$")
+_COMPARISON = re.compile(r"^\s*(\w+)\s*(>=|<=|==|!=|>|<)\s*(\w+)\s*$")
 
 _OPPOSITE = {"+": "-", "-": "+", "*": "/", "/": "*"}
 _NAMES = {"+": "addition", "-": "subtraction", "*": "multiplication",
           "/": "division", "%": "modulo"}
+
+# Only strict/inclusive boundary pairs. == and != are deliberately left out:
+# flipping those changes the meaning of the check, not just its boundary,
+# and is more likely to produce a nonsense patch than a useful guess.
+_OPPOSITE_COMPARISON = {">": ">=", ">=": ">", "<": "<=", "<=": "<"}
 
 
 def _top_suspect(req: DiagnosisRequest) -> Optional[SuspectCode]:
@@ -54,6 +60,31 @@ def _wrong_operator(req: DiagnosisRequest, suspect: SuspectCode) -> Optional[Tup
     # Try to recover the inputs from the numbers: for the classic case
     # a=2,b=3 -> expected 5 (a+b) but was -1 (a-b), we cannot know a and b,
     # so we only claim a pattern match, not a proof.
+    return current, better
+
+
+def _wrong_comparison(req: DiagnosisRequest, suspect: SuspectCode) -> Optional[Tuple[str, str]]:
+    """If the code returns 'a OP b' as a boolean comparison and the test's
+    expected/actual values are true/false (not numbers), guess that a
+    strict/inclusive boundary operator is the cause and propose its pair.
+    We cannot know which direction is correct from the message alone (it
+    only says true/false, not the inputs tried), so like _wrong_operator
+    this is a guess to be confirmed by re-running the tests, not a proof.
+    """
+    msg = req.exceptionMessage or ""
+    if "expected: <true>" not in msg and "expected: <false>" not in msg:
+        return None
+
+    ret = _RETURN_STMT.search(suspect.sourceSnippet or "")
+    if not ret:
+        return None
+    expr = _COMPARISON.match(ret.group(1).split("//")[0])
+    if not expr:
+        return None
+    current = expr.group(2)
+    better = _OPPOSITE_COMPARISON.get(current)
+    if better is None:
+        return None
     return current, better
 
 
@@ -98,6 +129,23 @@ def diagnose(req: DiagnosisRequest) -> DiagnosisResponse:
                 confidence="MEDIUM",
                 suspectFile=file_, suspectMethod=method,
                 notes=notes + ["This is a pattern match. It is verified only if the tests pass after the fix."])
+
+        # Pattern 2b: wrong comparison operator (boundary bug)
+        cmp_op = _wrong_comparison(req, suspect)
+        if cmp_op:
+            current, better = cmp_op
+            return DiagnosisResponse(
+                source="rules", category="WRONG_COMPARISON",
+                rootCause=(f"{where} uses the comparison '{current}', but the test "
+                           f"expected the opposite boolean result ({msg})."),
+                explanation=(f"The test expected true or false and got the other one. The "
+                             f"method returns a comparison using '{current}'. Swapping it for "
+                             f"'{better}' changes whether the boundary value is included, which "
+                             f"is a common cause of this kind of mismatch."),
+                suggestedFix=f"Try replacing '{current}' with '{better}' in {where}, then re-run the tests.",
+                confidence="MEDIUM",
+                suspectFile=file_, suspectMethod=method,
+                notes=notes + ["This is a pattern match on a boundary comparison. It is verified only if the tests pass after the fix."])
 
     # Pattern 3: other assertion failure
     if "AssertionFailedError" in exc:
