@@ -2,14 +2,18 @@ import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import AnalysisPage from './pages/AnalysisPage'
 import Dashboard from './pages/Dashboard'
+import DiagnosisPage from './pages/DiagnosisPage'
 import DiscoveryPage from './pages/DiscoveryPage'
 import ExecutionPage from './pages/ExecutionPage'
 import FailuresPage from './pages/FailuresPage'
-import Placeholder from './pages/Placeholder'
+import PatchPage from './pages/PatchPage'
 import RepositoryPage from './pages/RepositoryPage'
+import VerificationPage from './pages/VerificationPage'
+import { RepairProvider } from './state/RepairContext'
 
 export default function App() {
   return (
+    <RepairProvider>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Dashboard />} />
@@ -18,10 +22,11 @@ export default function App() {
           <Route path="discovery" element={<DiscoveryPage />} />
           <Route path="execution" element={<ExecutionPage />} />
           <Route path="failures" element={<FailuresPage />} />
-          <Route path="diagnosis" element={<Placeholder title="AI diagnosis" description="Root cause and suggested fix." />} />
-          <Route path="patch" element={<Placeholder title="Patch preview" description="Original code next to suggested code." />} />
-          <Route path="verification" element={<Placeholder title="Verification" description="Before and after results, VERIFIED or UNRESOLVED." />} />
+          <Route path="diagnosis" element={<DiagnosisPage />} />
+          <Route path="patch" element={<PatchPage />} />
+          <Route path="verification" element={<VerificationPage />} />
         </Route>
       </Routes>
+    </RepairProvider>
   )
 }

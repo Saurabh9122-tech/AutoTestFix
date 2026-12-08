@@ -55,3 +55,10 @@ details { margin-top: 10px; }
 summary { cursor: pointer; color: var(--brand); }
 .suspect-group { margin-top: 14px; }
 .suspect { border-left: 3px solid var(--brand); padding-left: 12px; margin: 10px 0 16px; }
+
+.diff { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 12px; }
+.diff-col { background: #1c2333; border-radius: 8px; padding: 8px 0; overflow-x: auto; }
+.diff-title { color: #8a95b0; font-size: 0.75rem; padding: 0 12px 6px; }
+.diff-line { margin: 0; padding: 0 12px; color: #e6ebf7; font-size: 0.82rem; line-height: 1.6; white-space: pre; }
+.diff-line.removed { background: rgba(209, 52, 75, 0.35); }
+.diff-line.added { background: rgba(26, 143, 76, 0.4); }
