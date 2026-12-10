@@ -38,8 +38,8 @@ The main objective is to reduce manual debugging effort and improve software rel
 ### 1. Dashboard
 ![Dashboard](docs/screenshots/Screenshot%202026-12-10%20171227.png)
 
-### 2. Health API Response
-![Health API](docs/screenshots/Screenshot 2026-12-10 173116.png)
+### 2. Repository input
+![Repository input](docs/screenshots/Screenshot%202026-12-10%20172414.png)
 
 ### 3. Repository Analysis
 ![Repository Analysis](docs/screenshots/03-repository-analysis.png)
