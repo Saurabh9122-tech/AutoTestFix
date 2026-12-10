@@ -50,6 +50,18 @@ The main objective is to reduce manual debugging effort and improve software rel
 ### 5. Test Execution
 ![Test Execution](docs/screenshots/Screenshot%202026-12-10%20173116.png)
 
+### 6. Failure analysis 
+![Failure analysis](docs/screenshots/Screenshot%202026-12-10%20173327.png)
+
+### 7. AI Diagnosis
+![AI Diagnosis](docs/screenshots/Screenshot%202026-12-10%20173648.png)
+
+### 8. Patch preview
+![Patch preview](docs/screenshots/Screenshot%202026-12-10%20173835.png)
+
+### 9. Verification
+![Verification](docs/screenshots/Screenshot%202026-12-10%20174042.png)
+
 ---
 
 ## 🛠️ Technology Stack
