@@ -42,13 +42,13 @@ The main objective is to reduce manual debugging effort and improve software rel
 ![Repository input](docs/screenshots/Screenshot%202026-12-10%20172414.png)
 
 ### 3. Repository Analysis
-![Repository Analysis](docs/screenshots/03-repository-analysis.png)
+![Repository Analysis](docs/screenshots/Screenshot%202026-12-10%20172638.png)
 
 ### 4. Automatic Test Discovery
-![Automatic Test Discovery](docs/screenshots/04-automatic-test-discovery.png)
+![Automatic Test Discovery](docs/screenshots/Screenshot%202026-12-10%20172942.png)
 
 ### 5. Test Execution
-![Test Execution](docs/screenshots/05-test-execution.png)
+![Test Execution](docs/screenshots/Screenshot%202026-12-10%20173116.png)
 
 ---
 
