@@ -36,7 +36,7 @@ The main objective is to reduce manual debugging effort and improve software rel
 ## 🖥️ Project Screenshots
 
 ### 1. Dashboard
-![Dashboard]([C:\Users\Saurabh Singh\OneDrive\Pictures\Screenshots\Screenshot 2026-12-10 171227.png](https://github.com/Saurabh9122-tech/AutoTestFix/blob/main/docs/screenshots/Screenshot%202026-12-10%20171227.png))
+![Dashboard]([(https://github.com/Saurabh9122-tech/AutoTestFix/blob/main/docs/screenshots/Screenshot%202026-12-10%20171227.png)])
 
 ### 2. Health API Response
 ![Health API](docs/screenshots/02-health-api.png)
